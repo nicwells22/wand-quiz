@@ -1,0 +1,7 @@
+# Keep the serverless bundle small: exclude local-only and doc files.
+.venv
+.git
+data
+scripts
+*.md
+*.png

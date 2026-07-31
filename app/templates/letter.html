@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letter — {{ store.name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* Self-contained styling so the saved HTML file opens and prints correctly
+       in any browser, with no external stylesheet needed. */
+    :root { --serif-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            --serif-read: "EB Garamond", Georgia, "Times New Roman", serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+    body { background: #efe5d2; color: #3a2f27; font-family: var(--serif-read); line-height: 1.6; margin: 0; padding: 0; font-size: 1.05rem; }
+    .toolbar { max-width: 720px; margin: 1.2rem auto 0; text-align: right; }
+    .btn { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #2c4436; background: transparent; border: 1px solid #3f5d4b; border-radius: 999px; padding: 0.6rem 1.4rem; cursor: pointer; }
+    .sheet { max-width: 720px; margin: 1rem auto 2rem; background: #fffdf7; border: 1px solid #e6d9bf; padding: 3rem 3.2rem; }
+    .letterhead { text-align: center; border-bottom: 1px solid #e6d9bf; padding-bottom: 1rem; margin-bottom: 1.6rem; }
+    .letterhead .store { font-family: var(--serif-display); font-weight: 600; font-size: 2.4rem; color: #2c4436; margin: 0; }
+    .letterhead .tag { font-style: italic; color: #6a5b4c; margin: 0.2rem 0; }
+    .letterhead .meta { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.08em; color: #6a5b4c; }
+    p { margin: 0 0 1rem; }
+    .attrs { list-style: none; padding: 0; margin: 1.4rem 0; }
+    .attrs li { padding: 0.5rem 0; border-bottom: 1px dotted #e6d9bf; }
+    .attrs .label { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #3f5d4b; }
+    .attrs .value { font-family: var(--serif-display); font-size: 1.5rem; color: #3a2f27; }
+    .attrs .meaning { color: #6a5b4c; font-size: 0.98rem; }
+    .signature { margin-top: 1.6rem; font-style: italic; }
+    @media print { body { background: #fff; } .toolbar { display: none; } .sheet { border: 0; margin: 0; max-width: none; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn btn-ghost" onclick="window.print()">Print</button>
+  </div>
+
+  <div class="sheet letter">
+    <div class="letterhead">
+      <p class="store">{{ store.name }}</p>
+      <p class="tag">{{ store.tagline }}</p>
+      <p class="meta">{{ store.location }} &nbsp;&bull;&nbsp; {{ store.phone }}</p>
+    </div>
+
+    <p style="text-align:right; color:#6a5b4c;">{{ date }}</p>
+
+    <p>
+      To: {{ name or "____________________________" }}<br />
+      {{ street or "____________________________" }}<br />
+      {{ city or "________________" }}{% if city or state or zip %}, {% endif %}{{ state or "____" }} {{ zip or "__________" }}
+    </p>
+
+    <p>Dear {{ name or "____________________________" }},</p>
+
+    <p>It is with great pleasure that we inform you that your wand has been found.</p>
+
+    <p>
+      After careful study of your Wand Selection Questionnaire, our wandmakers searched the
+      shelves, drawers, and hidden corners of {{ store.name }} in search of the one wand that
+      seemed to call your name. Though many fine wands were considered, only one answered with
+      unmistakable certainty.
+    </p>
+
+    <p>Enclosed you will find a wand possessing the following remarkable qualities:</p>
+
+    <ul class="attrs">
+      <li>
+        <span class="label">Length</span><br />
+        <span class="value">{{ length or "________________" }}</span>
+        {% if length_meaning %}<div class="meaning">{{ length_meaning }}</div>{% endif %}
+      </li>
+      <li>
+        <span class="label">Wood</span><br />
+        <span class="value">{{ wood or "________________" }}</span>
+        {% if wood_meaning %}<div class="meaning">{{ wood_meaning }}</div>{% endif %}
+      </li>
+      <li>
+        <span class="label">Flexibility (the wand's personality)</span><br />
+        <span class="value">{{ flexibility or "________________" }}</span>
+        {% if flexibility_meaning %}<div class="meaning">{{ flexibility_meaning }}</div>{% endif %}
+      </li>
+      <li>
+        <span class="label">Core</span><br />
+        <span class="value">{{ core or "________________" }}</span>
+        {% if core_meaning %}<div class="meaning">{{ core_meaning }}</div>{% endif %}
+      </li>
+    </ul>
+
+    <p>
+      Remember, these are more than mere measurements and materials. Every wood carries its own
+      character, every core its own spark, and every wand its own quiet personality. As you grow
+      in wisdom, courage, and skill, your wand will become a trusted companion on every adventure.
+    </p>
+
+    <p>
+      Treat your wand with respect. Keep it safe from dragons, damp cellars, mischievous goblins,
+      and curious younger siblings. Never leave it unattended in the care of trolls, and avoid
+      using it to stir soup unless the recipe specifically calls for enchantment.
+    </p>
+
+    <p>
+      Should your wand ever feel reluctant, remember that the strongest magical bond is not forged
+      in a single day. Spend time together, practice often, and trust that true magic comes as
+      much from the heart of the wizard as from the wand itself.
+    </p>
+
+    <p>
+      May your path be filled with wonder, your courage never falter, and your adventures become
+      the stories others tell for generations to come.
+    </p>
+
+    <p class="signature">
+      With warmest magical regards,<br />
+      The Wandmakers<br />
+      {{ store.name }}<br />
+      <em>"{{ store.tagline }}"</em>
+    </p>
+  </div>
+</body>
+</html>

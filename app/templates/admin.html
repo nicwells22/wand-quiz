@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Submissions — {{ store.name }}{% endblock %}
+{% block content %}
+<div class="admin-wrap">
+  <div class="admin-head">
+    <div>
+      <h1 class="display" style="text-align:left; font-size:2.4rem; margin-bottom:.2rem;">Wand Orders</h1>
+      <span class="badge">Storage: {{ backend }}</span>
+    </div>
+    <div class="actions" style="margin:0;">
+      <a class="btn btn-ghost" href="/admin/reference">Reference sheet</a>
+      <a class="btn btn-ghost" href="/admin/blank-letter" target="_blank">Blank gift letter</a>
+    </div>
+  </div>
+
+  {% if source_notes %}
+    {% for n in source_notes %}
+    <p class="note">{{ n }}</p>
+    {% endfor %}
+  {% endif %}
+
+  {% if submissions %}
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Received</th>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Length</th>
+        <th>Wood</th>
+        <th>Core</th>
+        <th>Flexibility</th>
+        <th>Letter</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in submissions %}
+      <tr>
+        <td>{{ s.timestamp.replace("T", " ") if s.timestamp else "" }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.street }}, {{ s.city }}, {{ s.state }} {{ s.zip }}</td>
+        <td>{{ s.length }}</td>
+        <td>{{ s.wood }}</td>
+        <td>{{ s.core }}</td>
+        <td>{{ s.flexibility }}</td>
+        <td>
+          <a class="link" href="/admin/letter/{{ s.id }}" target="_blank">View</a>
+          &middot;
+          <a class="link" href="/admin/letter/{{ s.id }}/download">Download</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">
+    <p>No wand orders yet.</p>
+    <p style="font-size:.9rem;">Completed quizzes will appear here, each with a printable letter.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

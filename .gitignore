@@ -216,3 +216,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Whispering Wands app
+data/
+service-account*.json
+credentials*.json
+
+# Vercel
+.vercel

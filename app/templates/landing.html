@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ store.name }}{% endblock %}
+{% block content %}
+<main class="stage">
+  <div class="page center">
+    <span class="mark writein in" aria-hidden="true"></span>
+    <p class="eyebrow writein in" style="animation-delay:.15s">{{ store.name }}</p>
+    <h1 class="display writein in" style="animation-delay:.3s">Your wand is waiting.</h1>
+    <p class="lede writein in" style="animation-delay:.6s">
+      Perhaps it has been waiting for you for some time.
+      Answer honestly, and the wandmakers will choose the one meant for you.
+    </p>
+    <div class="actions writein in" style="animation-delay:.9s">
+      <a class="btn" href="/quiz">Open the Book</a>
+    </div>
+    <hr class="rule writein in" style="animation-delay:1.1s" />
+    <p class="eyebrow writein in" style="animation-delay:1.2s">{{ store.tagline }}</p>
+  </div>
+</main>
+{% endblock %}

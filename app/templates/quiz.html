@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}A Wand Fitting — {{ store.name }}{% endblock %}
+{% block content %}
+<main class="stage">
+  <div class="page">
+    <div id="scene" class="scene" aria-live="polite"></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </div>
+</main>
+
+<script id="quiz-data" type="application/json">
+{
+  "intro": {{ intro_paragraphs | tojson }},
+  "coreQuestions": {{ core_questions | tojson }},
+  "store": {{ store | tojson }}
+}
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/experience.js" defer></script>
+{% endblock %}

@@ -1,0 +1,356 @@
+/* ===========================================================================
+   Whispering Wands - storybook design system
+   Warm paper, ink brown, muted forest, deep burgundy, antique gold.
+   =========================================================================== */
+:root {
+  --paper: #f4ecdd;
+  --paper-2: #efe5d2;
+  --paper-edge: #e6d9bf;
+  --ink: #3a2f27;
+  --ink-soft: #6a5b4c;
+  --forest: #3f5d4b;
+  --forest-deep: #2c4436;
+  --wine: #7b2f36;
+  --gold: #b08432;
+  --gold-soft: #cba75a;
+
+  --serif-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --serif-read: "EB Garamond", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius: 10px;
+  --shadow: 0 12px 40px rgba(58, 47, 39, 0.14);
+  --shadow-soft: 0 4px 18px rgba(58, 47, 39, 0.10);
+  --maxw: 720px;
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--serif-read);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(1200px 800px at 70% -10%, rgba(176, 132, 50, 0.10), transparent 60%),
+    radial-gradient(900px 700px at -10% 110%, rgba(63, 93, 75, 0.10), transparent 55%),
+    url("/static/img/paper.svg");
+  background-size: cover, cover, 320px 320px;
+  min-height: 100dvh;
+  line-height: 1.6;
+  font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.25rem);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Page shell
+   -------------------------------------------------------------------------- */
+.stage {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(2.5rem + var(--safe-t))
+    calc(1.5rem + var(--safe-r))
+    calc(2.5rem + var(--safe-b))
+    calc(1.5rem + var(--safe-l));
+}
+
+.page {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Decorative marks + typography
+   -------------------------------------------------------------------------- */
+.mark {
+  display: block;
+  text-align: center;
+  color: var(--gold);
+  font-size: 1.6rem;
+  letter-spacing: 0.5em;
+  margin-bottom: 1.4rem;
+  opacity: 0.9;
+}
+.mark::before { content: "\002E3B"; } /* long dash flourish fallback */
+
+.eyebrow {
+  font-family: var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.72rem;
+  color: var(--forest);
+  text-align: center;
+  margin: 0 0 0.6rem;
+}
+
+h1.display {
+  font-family: var(--serif-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 1.6rem + 5vw, 4.4rem);
+  line-height: 1.02;
+  text-align: center;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.question-text {
+  font-family: var(--serif-display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 1.2rem + 2.6vw, 2.6rem);
+  line-height: 1.16;
+  text-align: center;
+  margin: 0 0 2rem;
+}
+
+.lede {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+}
+
+.prose p { margin: 0 0 1.1rem; }
+
+/* A centered, left-aligned column for multi-line body copy (e.g. the closing
+   page). Headings/flourishes stay centered; the paragraphs read naturally. */
+.message {
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  text-align: left;
+  color: var(--ink-soft);
+  font-size: 1.12rem;
+}
+.message p { margin: 0 0 1.1rem; }
+.message p:last-child { margin-bottom: 0; }
+
+.rule {
+  width: 64px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.4rem auto;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons / controls (utility voice)
+   -------------------------------------------------------------------------- */
+.btn {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--forest-deep);
+  border: 1px solid var(--forest-deep);
+  border-radius: 999px;
+  padding: 0.85rem 2.2rem;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  box-shadow: var(--shadow-soft);
+}
+.btn:hover { background: var(--forest); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btn[disabled] { opacity: 0.5; cursor: default; transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--forest-deep);
+  border-color: var(--forest);
+}
+.btn-ghost:hover { background: rgba(63, 93, 75, 0.08); }
+
+/* Discreet audio mute control (bottom corner, never prominent) */
+.audio-toggle {
+  position: fixed;
+  right: calc(1rem + var(--safe-r));
+  bottom: calc(1rem + var(--safe-b));
+  z-index: 50;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest);
+  background: rgba(244, 236, 221, 0.7);
+  border: 1px solid var(--paper-edge);
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0.5;
+  backdrop-filter: blur(3px);
+  transition: opacity 160ms ease, color 160ms ease, background 160ms ease;
+}
+.audio-toggle:hover { opacity: 1; }
+.audio-toggle[data-muted="1"] { color: var(--ink-soft); }
+
+.center { text-align: center; }
+.actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.6rem; }
+
+/* --------------------------------------------------------------------------
+   Answers (large typographic choices, not cards)
+   -------------------------------------------------------------------------- */
+.answers { list-style: none; margin: 0 auto; padding: 0; max-width: 34rem; }
+.answers li { margin: 0; }
+
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--paper-edge);
+  color: var(--ink);
+  font-family: var(--serif-read);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  padding: 1.05rem 1.2rem 1.05rem 2.4rem;
+  position: relative;
+  cursor: pointer;
+  transition: color 160ms ease, background 200ms ease, padding-left 200ms ease;
+}
+.answer::before {
+  content: "";
+  position: absolute;
+  left: 0.9rem; top: 50%;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translateY(-50%) scale(0);
+  transition: transform 200ms ease;
+}
+.answer:hover, .answer:focus-visible {
+  color: var(--forest-deep);
+  background: rgba(176, 132, 50, 0.07);
+  padding-left: 2.7rem;
+  outline: none;
+}
+.answer:hover::before, .answer:focus-visible::before { transform: translateY(-50%) scale(1); }
+.answer.selected {
+  color: var(--wine);
+  background: rgba(123, 47, 54, 0.06);
+}
+.answer.selected::before { transform: translateY(-50%) scale(1.3); background: var(--wine); }
+
+/* --------------------------------------------------------------------------
+   Forms (name + address)
+   -------------------------------------------------------------------------- */
+.field { margin: 0 auto 1.2rem; max-width: 30rem; text-align: left; }
+.field label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin-bottom: 0.4rem;
+}
+.field input {
+  width: 100%;
+  font-family: var(--serif-read);
+  font-size: 1.2rem;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.35);
+  border: 0;
+  border-bottom: 1.5px solid var(--paper-edge);
+  padding: 0.6rem 0.2rem;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.field input:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+  background: rgba(255, 255, 255, 0.55);
+}
+.field-row { display: flex; gap: 1rem; max-width: 30rem; margin: 0 auto; }
+.field-row .field { margin-bottom: 1.2rem; flex: 1; }
+.field-error { color: var(--wine); font-family: var(--sans); font-size: 0.8rem; margin-top: 0.3rem; min-height: 1rem; }
+
+/* --------------------------------------------------------------------------
+   Reveal / writing animation
+   -------------------------------------------------------------------------- */
+.writein { opacity: 0; transform: translateY(8px); }
+.writein.in { animation: writein 900ms ease forwards; }
+@keyframes writein {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scene { transition: opacity 500ms ease, transform 600ms ease; }
+.scene.leaving { opacity: 0; transform: translateY(-10px); }
+.scene.entering { opacity: 0; transform: translateY(12px); }
+
+/* Progress dots (subtle, not a progress bar) */
+.progress { display: flex; gap: 8px; justify-content: center; margin-top: 2.2rem; }
+.progress .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--paper-edge); transition: background 250ms ease, transform 250ms ease; }
+.progress .dot.done { background: var(--gold); }
+.progress .dot.current { background: var(--forest); transform: scale(1.4); }
+
+/* --------------------------------------------------------------------------
+   Letter + reference (print-ready)
+   -------------------------------------------------------------------------- */
+.sheet {
+  max-width: 720px;
+  margin: 2rem auto;
+  background: #fffdf7;
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--shadow);
+  padding: 3rem 3.2rem;
+}
+.letterhead { text-align: center; border-bottom: 1px solid var(--paper-edge); padding-bottom: 1rem; margin-bottom: 1.6rem; }
+.letterhead .store { font-family: var(--serif-display); font-size: 2rem; color: var(--forest-deep); margin: 0; }
+.letterhead .tag { font-style: italic; color: var(--ink-soft); margin: 0.2rem 0; }
+.letterhead .meta { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--ink-soft); }
+.attrs { list-style: none; padding: 0; margin: 1.4rem 0; }
+.attrs li { padding: 0.5rem 0; border-bottom: 1px dotted var(--paper-edge); }
+.attrs .label { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--forest); }
+.attrs .value { font-family: var(--serif-display); font-size: 1.4rem; color: var(--ink); }
+.attrs .meaning { color: var(--ink-soft); font-size: 0.98rem; }
+.signature { margin-top: 1.6rem; font-style: italic; color: var(--ink); }
+
+.toolbar {
+  max-width: 720px; margin: 1rem auto 0; display: flex; gap: 0.8rem; justify-content: flex-end; flex-wrap: wrap;
+  font-family: var(--sans);
+}
+
+/* Admin table */
+.admin-wrap { max-width: 1000px; margin: 2.5rem auto; padding: 0 1.2rem; }
+.admin-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.badge { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; background: var(--forest); color: var(--paper); padding: 0.25rem 0.7rem; border-radius: 999px; }
+table.data { width: 100%; border-collapse: collapse; background: #fffdf7; box-shadow: var(--shadow-soft); }
+table.data th, table.data td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--paper-edge); font-size: 0.95rem; }
+table.data th { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--forest); background: var(--paper-2); }
+table.data tr:hover td { background: rgba(176, 132, 50, 0.06); }
+.empty { text-align: center; color: var(--ink-soft); padding: 3rem 1rem; }
+.note { background: rgba(123, 47, 54, 0.06); border-left: 3px solid var(--wine); padding: 0.8rem 1rem; font-size: 0.92rem; margin: 0.6rem 0; }
+a.link { color: var(--wine); }
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 560px) {
+  .sheet { padding: 1.8rem 1.4rem; margin: 1rem; }
+  .field-row { flex-direction: column; gap: 0; }
+  table.data { display: block; overflow-x: auto; }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  .writein { opacity: 1; transform: none; }
+}
+
+@media print {
+  body { background: #fff; }
+  .toolbar { display: none; }
+  .sheet { box-shadow: none; border: 0; margin: 0; }
+}
