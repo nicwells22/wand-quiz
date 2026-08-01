@@ -13,6 +13,12 @@
     stepIndex: 0,
   };
 
+  // The scored questions that decide which final question is asked. As soon as
+  // they are all answered the final question is fetched in the background, so
+  // the last hand-off feels identical to every other question.
+  const SCORED_IDS = ["q1", "q2", "q3", "q4", "q5", "q6"];
+  let finalRequest = null;
+
   // Ordered plan of the visible steps (10 total: name, address, q1-q7, final).
   const plan = [];
   plan.push({ type: "name" });
@@ -103,12 +109,15 @@
     if (step.type === "name") return renderName();
     if (step.type === "address") return renderAddress();
     if (step.type === "question") return renderQuestion(step.question);
-    if (step.type === "final") return renderFinal();
   }
 
   function goNext() {
     state.stepIndex += 1;
     if (state.stepIndex >= TOTAL) return submit();
+    const step = plan[state.stepIndex];
+    // The final question is fetched from the server, but should read exactly
+    // like any other question -- no separate "deciding" interstitial.
+    if (step.type === "final") return loadFinal();
     transition(() => renderStep());
   }
 
@@ -208,6 +217,7 @@
           state.answers.final_answer = key;
         } else {
           state.answers[q.id] = key;
+          maybeRequestFinal();
         }
         window.setTimeout(() => {
           sceneEl.dataset.locked = "";
@@ -217,20 +227,16 @@
     });
   }
 
-  // ---- Final question (fetched from server) ------------------------------
-  function renderFinal() {
-    setScene(
-      `<div class="center prose">
-        <span class="mark writein" aria-hidden="true"></span>
-        <p class="lede writein">The book is deciding which last question to ask you...</p>
-      </div>`,
-      state.stepIndex
-    );
+  // ---- Final question ----------------------------------------------------
+  // Requested in the background the moment Q1-Q6 are answered, so by the time
+  // the visitor finishes the question before it the data is already in hand and
+  // the step advances exactly like every other question.
+  function maybeRequestFinal() {
+    if (finalRequest) return;
+    if (!SCORED_IDS.every((id) => state.answers[id])) return;
     const coreAnswers = {};
-    ["q1", "q2", "q3", "q4", "q5", "q6"].forEach((id) => {
-      if (state.answers[id]) coreAnswers[id] = state.answers[id];
-    });
-    fetch("/api/next-question", {
+    SCORED_IDS.forEach((id) => (coreAnswers[id] = state.answers[id]));
+    finalRequest = fetch("/api/next-question", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ answers: coreAnswers }),
@@ -238,11 +244,19 @@
       .then((res) => res.json())
       .then((payload) => {
         if (payload.error) throw new Error(payload.error);
+        return payload;
+      });
+  }
+
+  function loadFinal() {
+    maybeRequestFinal();
+    finalRequest
+      .then((payload) => {
         state.answers.final_question_id = payload.final_question_id;
-        if (audio) audio.play("chime");
         transition(() => renderQuestion(payload.question, true));
       })
       .catch(() => {
+        finalRequest = null;
         setScene(
           `<div class="center prose">
             <p class="lede">Something interrupted the magic. Please try again.</p>
@@ -250,7 +264,7 @@
           </div>`,
           state.stepIndex
         );
-        document.getElementById("retry").addEventListener("click", () => renderFinal());
+        document.getElementById("retry").addEventListener("click", () => loadFinal());
       });
   }
 

@@ -143,20 +143,10 @@ with the service account's `client_email`.
 ## Filling in the attribute meanings
 
 The letter and reference sheet show a short *meaning* under each attribute.
-Flexibility meanings are already included. Length, core, and wood meanings are
-awaiting the organizer's text — edit the dictionaries in
-`app/quiz_data.py` (`LENGTH_MEANINGS`, `CORE_MEANINGS`, `WOOD_MEANINGS`) and they
-will appear automatically. No other code changes are needed.
-
-## Notes about the source quiz (please review)
-
-Transcribed faithfully from `the_wand_quiz.md`; a couple of items are worth a
-second look before launch (also shown at the top of `/admin`):
-
-- The scoring chart never awards points to the **Intense (I)** category in Q1–Q6,
-  so `I` rarely reaches the top two. This makes the **Dragon Heartstring** core and
-  **Brittle** flexibility rare.
-- **Q4 answer C** and **Q5 answer A** award no points in the chart; encoded as-is.
+All meanings (length, core, wood, and flexibility) are authored in
+`app/quiz_data.py` (`LENGTH_MEANINGS`, `CORE_MEANINGS`, `WOOD_MEANINGS`,
+`FLEXIBILITY_MEANINGS`). Edit the dictionaries there and changes appear
+automatically — no other code changes are needed.
 
 ## Project structure
 

@@ -90,7 +90,7 @@ CORE_QUESTIONS = [
         "answers": [
             {"key": "A", "text": "A crowded playground or bustling city square during a festival.", "scores": ["A"]},
             {"key": "B", "text": "A quiet, sunny room filled with plants and books.", "scores": ["P"]},
-            {"key": "C", "text": "A high mountain peak during a windy storm.", "scores": []},
+            {"key": "C", "text": "A high mountain peak during a windy storm.", "scores": ["I"]},
             {"key": "D", "text": "A small cozy dinner table with three friends.", "scores": ["E"]},
         ],
     },
@@ -99,7 +99,7 @@ CORE_QUESTIONS = [
         "chapter": "The Stranger",
         "text": "You accidentally witness a stranger drop a hundred dollar bill, but they don't notice. What happens in your head first?",
         "answers": [
-            {"key": "A", "text": "A split-second urge to keep it, followed by a wave of guilt.", "scores": []},
+            {"key": "A", "text": "A split-second urge to keep it, followed by a wave of guilt.", "scores": ["I"]},
             {"key": "B", "text": "Immediate focus on calling out to them to hand it back.", "scores": ["E"]},
             {"key": "C", "text": "Checking to see if anyone else noticed the drop before deciding.", "scores": ["P"]},
             {"key": "D", "text": "Wondering how someone could be so careless with their belongings.", "scores": ["A"]},
@@ -110,7 +110,7 @@ CORE_QUESTIONS = [
         "chapter": "The Crash",
         "text": "A sudden, loud crash happens in the next room. What is your immediate reaction?",
         "answers": [
-            {"key": "A", "text": "Stepping forward to investigate or confront the source.", "scores": []},
+            {"key": "A", "text": "Stepping forward to investigate or confront the source.", "scores": ["I"]},
             {"key": "B", "text": "Stepping back or looking for an exit route.", "scores": ["P"]},
             {"key": "C", "text": "Freezing perfectly still to listen closer.", "scores": ["R"]},
             {"key": "D", "text": "Immediately looking to protect the person next to you.", "scores": ["E"]},
@@ -225,12 +225,24 @@ FINAL_QUESTIONS = {
 }
 
 # Top-two category pair -> final question id. Order-independent (frozenset keys).
+# All 15 possible two-trait pairs across the six categories are covered; Q13
+# is reserved for 3-way-or-more ties (top-two not uniquely determined).
 ROUTING = {
-    frozenset({"I", "A"}): "q8",
+    frozenset({"F", "R"}): "q12",
+    frozenset({"F", "I"}): "q12",
+    frozenset({"F", "P"}): "q9",
+    frozenset({"F", "A"}): "q8",
     frozenset({"F", "E"}): "q9",
     frozenset({"R", "I"}): "q10",
-    frozenset({"E", "P"}): "q11",
-    frozenset({"A", "F"}): "q12",
+    frozenset({"R", "P"}): "q12",
+    frozenset({"R", "A"}): "q10",
+    frozenset({"R", "E"}): "q10",
+    frozenset({"I", "P"}): "q11",
+    frozenset({"I", "A"}): "q8",
+    frozenset({"I", "E"}): "q8",
+    frozenset({"P", "A"}): "q9",
+    frozenset({"P", "E"}): "q11",
+    frozenset({"A", "E"}): "q11",
 }
 FALLBACK_FINAL_QUESTION = "q13"
 
@@ -278,42 +290,65 @@ FLEXIBILITY_MEANINGS = {
 }
 
 LENGTH_MEANINGS = {
-    "9-10 inches": "",
-    "10-11 inches": "",
-    "11-12 inches": "",
+    "9-10 inches": "A wand that often chooses witches and wizards who are careful, thoughtful, and quietly talented. It works best for those who let their actions speak louder than their words.",
+    "10-11 inches": "A well-balanced wand that suits kind, dependable, and adaptable witches and wizards. It is a good match for many different kinds of magic.",
+    "11-12 inches": "A wand that often chooses brave, confident witches and wizards with big dreams. It is happiest in the hands of someone ready to make a difference.",
 }
 
 CORE_MEANINGS = {
-    "Phoenix Feather": "",
-    "Dragon Heartstring": "",
-    "Unicorn Hair": "",
-    "Kelpie Hair": "",
-    "Horned Serpent Horn": "",
-    "Runespoor Fang": "",
+    "Phoenix Feather": "A rare core that often chooses brave witches and wizards with kind hearts. It is known for great power and the ability to achieve extraordinary magic.",
+    "Dragon Heartstring": "A powerful core that favors bold, confident witches and wizards. It is quick to learn new spells and shines in the hands of those who act with courage.",
+    "Unicorn Hair": "A faithful core that chooses honest, gentle witches and wizards. It is steady, dependable, and produces magic that is true and consistent.",
+    "Kelpie Hair": "A mysterious core that often chooses clever, curious witches and wizards. It rewards those who are willing to explore the unknown and think in new ways.",
+    "Horned Serpent Horn": "A rare core that favors wise witches and wizards with sharp minds. It is drawn to those who seek knowledge and use magic with great skill.",
+    "Runespoor Fang": "An unusual core that chooses creative witches and wizards who enjoy solving difficult problems. It often bonds with those who think differently and are not afraid to stand out.",
 }
 
 # Every wood that can be assigned (union across all final questions).
 WOOD_MEANINGS = {
-    "Acacia": "", "Elder": "", "Walnut": "", "Black Walnut": "", "Cherry": "",
-    "Hornbeam": "", "Yew": "", "Willow": "", "Cedar": "", "Apple": "",
-    "Holly": "", "Dogwood": "", "Hazel": "", "Vine": "", "Ebony": "",
-    "English Oak": "", "Red Oak": "", "Blackthorn": "", "Cypress": "",
-    "Beech": "", "Fir": "", "Chestnut": "", "Rowan": "", "Alder": "",
-    "Poplar": "", "Pear": "", "Ash": "", "Hawthorn": "", "Elm": "",
-    "Silver Lime": "", "Redwood": "", "Maple": "", "Laurel": "", "Pine": "",
-    "Sycamore": "", "Spruce": "", "Aspen": "", "Larch": "",
+    "Acacia": "A rare wood that chooses clever and independent witches and wizards. It works best with those who have a quiet strength and a special kind of magic.",
+    "Elder": "A powerful and mysterious wood that chooses those with great courage and wisdom. It is a wand for witches and wizards who understand that true power comes with responsibility.",
+    "Walnut": "A wood that favors creative and intelligent minds. It chooses those who are always learning, discovering, and finding new ways to use magic.",
+    "Black Walnut": "A wood that seeks witches and wizards with strong instincts and honest hearts. It thrives with those who trust their own abilities.",
+    "Cherry": "A graceful wood that chooses those with a calm spirit and a strong sense of purpose. It creates magic that is both beautiful and powerful.",
+    "Hornbeam": "A wood that chooses focused and determined witches and wizards. It bonds with those who work hard to master their craft.",
+    "Yew": "A rare wood that favors brave witches and wizards with strong wills. It is drawn to those who can bring change to the world around them.",
+    "Willow": "A wood that chooses those with great kindness and hidden strength. It often finds its way to witches and wizards who overcome challenges.",
+    "Cedar": "A wood that chooses loyal and courageous witches and wizards. It favors those who protect others and stand by their friends.",
+    "Apple": "A wood that chooses warm-hearted and curious witches and wizards. It is happiest with those who use magic to help others.",
+    "Holly": "A wood that often chooses brave and protective witches and wizards. It is drawn to those with strong hearts and noble intentions.",
+    "Dogwood": "A playful wood that chooses cheerful and adventurous witches and wizards. It enjoys magic that is creative, surprising, and full of imagination.",
+    "Hazel": "A wood that favors wise and caring witches and wizards. It is known for forming strong bonds with those who understand others.",
+    "Vine": "A rare wood that chooses witches and wizards with big dreams and unique talents. It is drawn to those destined to follow their own path.",
+    "Ebony": "A strong and elegant wood that chooses confident witches and wizards. It favors those who stay true to themselves, even when they are different.",
+    "English Oak": "A noble wood that chooses loyal, brave, and dependable witches and wizards. It thrives with those who have a strong connection to nature.",
+    "Red Oak": "A lively wood that chooses quick-thinking and courageous witches and wizards. It favors those who act with confidence and heart.",
+    "Blackthorn": "A wood that chooses strong survivors who have faced challenges and grown from them. It creates powerful magic in determined hands.",
+    "Cypress": "A wood that chooses honorable and fearless witches and wizards. It is drawn to those who always try to do what is right.",
+    "Beech": "A wood that favors those who are patient, thoughtful, and eager to learn. It creates beautiful magic in wise hands.",
+    "Fir": "A wood that chooses determined and adventurous witches and wizards. It favors those who are brave enough to try something new.",
+    "Chestnut": "A wood that chooses hardworking and loyal witches and wizards. It bonds with those who value friendship and fairness.",
+    "Rowan": "A protective wood that chooses kind and brave witches and wizards. It is known for magic that stands strong against darkness.",
+    "Alder": "A wood that chooses helpful and generous witches and wizards. It works best with those who use their magic for good.",
+    "Poplar": "A dependable wood that chooses honest and reliable witches and wizards. It favors those who can be trusted in any situation.",
+    "Pear": "A warm and friendly wood that chooses creative and caring witches and wizards. It brings magic filled with kindness and joy.",
+    "Ash": "A loyal wood that chooses witches and wizards with strong beliefs and determination. It bonds deeply with those who stay true to themselves.",
+    "Hawthorn": "A mysterious wood that chooses witches and wizards with great inner strength. It is drawn to those who grow wiser through challenges.",
+    "Elm": "A graceful wood that chooses skilled and confident witches and wizards. It favors those who use magic with patience and precision.",
+    "Silver Lime": "A rare and beautiful wood that chooses intuitive and talented witches and wizards. It works best with those who trust their instincts.",
+    "Redwood": "A strong wood that chooses resilient and adventurous witches and wizards. It favors those who stand tall through every challenge.",
+    "Maple": "A wood that chooses ambitious and curious witches and wizards. It shines brightest with those who seek new adventures.",
+    "Laurel": "A wood that chooses determined witches and wizards who strive for greatness. It favors those who work hard to achieve their goals.",
+    "Pine": "A wood that chooses independent and clever witches and wizards. It thrives with those who are always discovering something new.",
+    "Sycamore": "A wood that chooses adventurous and curious witches and wizards. It favors those who are always ready for the next magical journey.",
+    "Spruce": "A strong wood that chooses confident and skilled witches and wizards. It is happiest with those who believe in themselves.",
+    "Aspen": "A wood that chooses brave and talented witches and wizards. It is known for producing magic that is focused and powerful.",
+    "Larch": "A wood that chooses creative and determined witches and wizards. It helps those with hidden talents discover their true potential.",
 }
 
 # Notes about faithful transcription of the source that the organizer may
 # want to review (surfaced in the README / to the user, not shown to visitors).
-KNOWN_SOURCE_NOTES = [
-    "The scoring chart never awards points to the Intense (I) category in Q1-Q6, "
-    "so 'I' can only reach the top two when several categories tie low. This also "
-    "makes Dragon Heartstring (core) and Brittle (flexibility) rare. Confirm the "
-    "chart is intended before launch.",
-    "Q4 answer C (mountain peak) and Q5 answer A (urge to keep) award no points in "
-    "the source chart; encoded as-is.",
-]
+KNOWN_SOURCE_NOTES: list[str] = []
 
 
 def get_final_question(qid: str) -> dict:
