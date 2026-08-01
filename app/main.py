@@ -6,6 +6,7 @@ Routes:
   POST /api/next-question    Given Q1-Q7, return the final question to show
   POST /api/submit           Validate + score + store + save letter HTML
   GET  /complete             Closing / anticipation page (no result shown)
+  GET  /reference            Visitor-facing wandlore guide (all attribute meanings)
 
   Admin (HTTP Basic auth):
   GET  /admin                          Submissions list
@@ -164,6 +165,22 @@ def api_submit(payload: SubmitPayload):
 @app.get("/complete", response_class=HTMLResponse)
 def complete(request: Request):
     return templates.TemplateResponse(request, "complete.html", {"store": qd.STORE})
+
+
+@app.get("/reference", response_class=HTMLResponse)
+def reference(request: Request):
+    """Visitor-facing wandlore guide (same look and feel as the quiz)."""
+    return templates.TemplateResponse(
+        request,
+        "guide.html",
+        {
+            "store": qd.STORE,
+            "lengths": qd.LENGTH_MEANINGS,
+            "cores": qd.CORE_MEANINGS,
+            "woods": qd.WOOD_MEANINGS,
+            "flexibilities": qd.FLEXIBILITY_MEANINGS,
+        },
+    )
 
 
 # ---------------------------------------------------------------------------

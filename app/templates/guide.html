@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Wandlore — {{ store.name }}{% endblock %}
+{% block content %}
+<main class="stage stage-top">
+  <div class="page page-wide">
+    <span class="mark writein in" aria-hidden="true"></span>
+    <h1 class="display writein in" style="animation-delay:.15s">Wandlore</h1>
+    <p class="lede writein in" style="animation-delay:.3s">
+      Every length, wood, core, and temperament the wandmakers of {{ store.name }} work with,
+      and what each one says about the witch or wizard it chooses.
+    </p>
+
+    <section class="guide-section writein in" style="animation-delay:.45s">
+      <h2 class="guide-heading">Length</h2>
+      <div class="guide-grid">
+        {% for name, meaning in lengths.items() %}
+        <article class="guide-card">
+          <h3>{{ name }}</h3>
+          <p>{{ meaning }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="guide-section writein in" style="animation-delay:.55s">
+      <h2 class="guide-heading">Flexibility</h2>
+      <p class="guide-note">The wand's own personality — how readily it bends to a new idea.</p>
+      <div class="guide-grid">
+        {% for name, meaning in flexibilities.items() %}
+        <article class="guide-card">
+          <h3>{{ name }}</h3>
+          <p>{{ meaning }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="guide-section writein in" style="animation-delay:.65s">
+      <h2 class="guide-heading">Cores</h2>
+      <div class="guide-grid">
+        {% for name, meaning in cores.items() %}
+        <article class="guide-card">
+          <h3>{{ name }}</h3>
+          <p>{{ meaning }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="guide-section writein in" style="animation-delay:.75s">
+      <h2 class="guide-heading">Woods</h2>
+      <div class="guide-grid">
+        {% for name, meaning in woods.items() %}
+        <article class="guide-card">
+          <h3>{{ name }}</h3>
+          <p>{{ meaning }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <hr class="rule" />
+    <div class="actions">
+      <a class="btn btn-ghost" href="/complete">Back</a>
+    </div>
+    <p class="eyebrow" style="margin-top:1.6rem">{{ store.tagline }}</p>
+  </div>
+</main>
+{% endblock %}
