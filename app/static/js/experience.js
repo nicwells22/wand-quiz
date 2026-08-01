@@ -270,6 +270,8 @@
 
   // ---- Submit ------------------------------------------------------------
   function submit() {
+    const startMs = Date.now();
+    const MIN_SENDING_MS = 2000; // keep the sending message visible briefly
     if (audio) audio.play("send");
     setScene(
       `<div class="center prose">
@@ -294,7 +296,10 @@
       .then((res) => res.json())
       .then((payload) => {
         if (payload.error) throw new Error(payload.error);
-        window.location.href = payload.redirect || "/complete";
+        const wait = Math.max(0, MIN_SENDING_MS - (Date.now() - startMs));
+        window.setTimeout(() => {
+          window.location.href = payload.redirect || "/complete";
+        }, wait);
       })
       .catch(() => {
         setScene(
