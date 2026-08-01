@@ -6,7 +6,7 @@
   <title>Reference Sheet — {{ store.name }}</title>
   <link rel="stylesheet" href="/static/css/main.css" />
 </head>
-<body>
+<body class="plain-bg">
   <div class="toolbar">
     <a class="btn btn-ghost" href="/admin">Back to submissions</a>
     <button class="btn btn-ghost" onclick="window.print()">Print</button>
@@ -17,11 +17,6 @@
       <p class="store">{{ store.name }}</p>
       <p class="tag">Wand Reference &amp; Cheat Sheet</p>
     </div>
-
-    <p style="color:var(--ink-soft);">
-      Every possible wand attribute and its meaning. Empty meanings are awaiting the
-      organizer's descriptions (edit <code>app/quiz_data.py</code> to fill them in).
-    </p>
 
     <h2 style="font-family:var(--serif-display); color:var(--forest-deep);">Length</h2>
     <ul class="attrs">
@@ -45,7 +40,7 @@
     </ul>
 
     <h2 style="font-family:var(--serif-display); color:var(--forest-deep);">Wood</h2>
-    <ul class="attrs">
+    <ul class="attrs wood-attrs">
       {% for name, meaning in woods.items() %}
       <li><span class="value">{{ name }}</span>{% if meaning %}<div class="meaning">{{ meaning }}</div>{% else %}<div class="meaning" style="color:var(--wine);">(meaning to be added)</div>{% endif %}</li>
       {% endfor %}

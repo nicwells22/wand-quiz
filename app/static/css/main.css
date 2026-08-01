@@ -31,6 +31,13 @@
 
 * { box-sizing: border-box; }
 
+/* Plain background for print-focused pages (reference sheet, letters) — the
+   physical paper provides texture, so we skip the decorative parchment art. */
+body.plain-bg {
+  background-color: #fff;
+  background-image: none;
+}
+
 html, body { margin: 0; padding: 0; }
 
 body {
@@ -350,7 +357,61 @@ a.link { color: var(--wine); }
 }
 
 @media print {
-  body { background: #fff; }
+  @page { size: 8.5in 11in; margin: 0.35in; }
+  html, body { background: none; background-color: transparent; }
   .toolbar { display: none; }
-  .sheet { box-shadow: none; border: 0; margin: 0; }
+  .sheet { background: none; box-shadow: none; border: 0; margin: 0 auto; }
+
+  /* Reference cheat sheet — compact, multi-column 8.5x11 layout */
+  .reference-sheet {
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    font-size: 8.5pt;
+    line-height: 1.2;
+    color: #000;
+  }
+  .reference-sheet .letterhead {
+    padding-bottom: 0.2rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1pt solid #d6cab6;
+  }
+  .reference-sheet .letterhead .store { font-size: 16pt; margin: 0; }
+  .reference-sheet .letterhead .tag { font-size: 10pt; margin: 0.05rem 0 0; }
+  .reference-sheet h2 {
+    font-family: var(--serif-display);
+    color: var(--forest-deep);
+    font-size: 10pt;
+    margin: 0.35rem 0 0.15rem;
+    break-after: avoid;
+  }
+  .reference-sheet .attrs {
+    list-style: none;
+    margin: 0 0 0.3rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 0.3in;
+    row-gap: 0;
+  }
+  .reference-sheet .attrs.wood-attrs {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 0.2in;
+  }
+  .reference-sheet .attrs li {
+    padding: 0.03rem 0;
+    border-bottom: 0.5pt dotted #e0d7c6;
+    break-inside: avoid;
+    margin: 0;
+  }
+  .reference-sheet .attrs .value {
+    font-family: var(--serif-display);
+    font-size: 9pt;
+    color: #000;
+  }
+  .reference-sheet .attrs .meaning {
+    font-size: 7.5pt;
+    line-height: 1.1;
+    color: #333;
+  }
 }
